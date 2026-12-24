@@ -1,10 +1,9 @@
 # Notify hub
 
-**Status:** Building — scoped 2026-10-09. Chunk 1, the scaffold, landed the
-same day; chunks 2, 3 and 4 — accepting, delivering and deploying — on
-2026-10-10, when it went live at `notify.vyoh.gg`. Chunk 5, Engram as the
-first sender, deployed the same day, and a test alert from it reached the
-channel at 16:13.
+**Status:** Done — live at `notify.vyoh.gg` since 2026-10-10, all five chunks
+landed. Scoped 2026-10-09; chunk 1, the scaffold, landed the same day, and
+chunks 2 to 5 the day after. Engram and status.vyoh.gg send. vyoh.gg's price
+drops are planned, and nothing there posts yet.
 
 Engram decides when a followed show's new episode is ready, and vyoh.gg will
 decide when a wishlist game drops in price. Delivering either is the same
@@ -32,8 +31,10 @@ the implementation.
   need its modules. Dependencies pinned to the exact versions Engram's
   lockfile resolved.
 - **2026-10-09 — It cannot report the box being down.** Nothing on the box
-  can. The status page's alerts go through healthchecks.io for that reason,
-  not through here.
+  can. ~~The status page's alerts go through healthchecks.io for that reason,
+  not through here.~~ Replaced 2026-10-10: the status page posts here like any
+  other source, from GitHub Actions. When it cannot reach the hub its workflow
+  fails, and GitHub's email is the box-down alert.
 
 ## What it does
 
@@ -195,4 +196,13 @@ Deployed 2026-10-10 in Engram's `sha-485209d`, with `SOURCE_ENGRAM_SECRET`
 copied into `/srv/engram/.env` as `NOTIFY_SECRET`. From Engram's container,
 over the public name: `/health` answered 200, a post with no secret 401, and
 an empty body under Engram's secret 400, so the secret is accepted and nothing
-was queued. Nothing on the hub's side changed for it.
+was queued. Nothing on the hub's side changed for it. A test alert from
+Engram reached the channel at 16:13 that day.
+
+## The second sender
+
+status.vyoh.gg posts when a site goes down or comes back. Its two variables,
+`SOURCE_STATUS_SECRET` and `SOURCE_STATUS_DISCORD_URL`, went into
+`compose.prod.yaml` on 2026-10-10 and into `/srv/notify/.env`. Its first message
+arrived 2026-10-17. By 2026-12-24 the hub had delivered 105 from it and 31 from
+Engram, with none left undelivered.
