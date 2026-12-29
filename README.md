@@ -8,13 +8,11 @@ does what is the same everywhere: it keeps the Discord webhook URLs, delivers a
 message once however often it is posted, collapses a burst into one message,
 and gives each project its own channel.
 
-Two projects send today: Engram, and [status.vyoh.gg](https://github.com/sergeantjonas/status.vyoh.gg)
-when a site goes down or comes back. vyoh.gg's price drops are planned.
+Only Engram sends today. vyoh.gg's price drops are planned. That a site is down comes from
+[pulse](https://github.com/sergeantjonas/pulse), which posts to Discord itself.
 
 It runs as a tenant on the shared VPS, so it cannot report the box itself being
-down. The status page covers that: its prober runs in GitHub Actions, and when it
-has an alert and cannot reach the hub, its workflow fails and GitHub sends the
-email.
+down. Pulse covers that, from another server.
 
 ## Running it
 

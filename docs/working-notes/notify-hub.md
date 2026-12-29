@@ -2,7 +2,7 @@
 
 **Status:** Done — live at `notify.vyoh.gg` since 2026-10-10, all five chunks
 landed. Scoped 2026-10-09; chunk 1, the scaffold, landed the same day, and
-chunks 2 to 5 the day after. Engram and status.vyoh.gg send. vyoh.gg's price
+chunks 2 to 5 the day after. Engram sends, and status.vyoh.gg did until 2026-12-29. vyoh.gg's price
 drops are planned, and nothing there posts yet.
 
 Engram decides when a followed show's new episode is ready, and vyoh.gg will
@@ -32,9 +32,10 @@ the implementation.
   lockfile resolved.
 - **2026-10-09 — It cannot report the box being down.** Nothing on the box
   can. ~~The status page's alerts go through healthchecks.io for that reason,
-  not through here.~~ Replaced 2026-10-10: the status page posts here like any
+  not through here.~~ ~~Replaced 2026-10-10: the status page posts here like any
   other source, from GitHub Actions. When it cannot reach the hub its workflow
-  fails, and GitHub's email is the box-down alert.
+  fails, and GitHub's email is the box-down alert.~~ Replaced 2026-12-29: pulse
+  tells it, from the second server.
 
 ## What it does
 
@@ -201,7 +202,9 @@ Engram reached the channel at 16:13 that day.
 
 ## The second sender
 
-status.vyoh.gg posts when a site goes down or comes back. Its two variables,
+status.vyoh.gg posted when a site went down or came back, until 2026-12-29.
+Since then [pulse](https://github.com/sergeantjonas/pulse) checks the sites and
+posts to Discord itself. Its two variables here,
 `SOURCE_STATUS_SECRET` and `SOURCE_STATUS_DISCORD_URL`, went into
 `compose.prod.yaml` on 2026-10-10 and into `/srv/notify/.env`. Its first message
 arrived 2026-10-17. By 2026-12-24 the hub had delivered 105 from it and 31 from
